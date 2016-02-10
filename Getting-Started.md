@@ -120,3 +120,47 @@ The `@nxus/base-ui` package does a lot behind the scenes, installing a couple of
 Instead of return raw text, we're going to use a template called `page` to render the page.  Templater:render() returns a promise, which we send the output to res.send().
 
 If you go to `localhost:3000/somepage` you'll also see that `@nxus/base-ui` adds a 404 page (and a 500 page if something goes wrong).
+
+## Step 5: App Administration
+Almost every web app requires some kind of administration UI. This is either to manage users, upload data or simply to configure user settings.  Nxus makes building an Admin UI simple with the, wait for it, `@nxus/admin-ui` module.
+
+Back in your project folder, run the following command:
+```
+> npm install @nxus/admin-ui --save
+```
+Now, if you start the app with `node index.js`, you'll notice more output in the console.  To test the admin module, go to `localhost:3000/admin` in your browser.  You'll see the following:
+
+[[ insert screenshot ]]
+
+This is the basic admin interface with a simple homepage.  Let's add our own settings page.
+
+Create a new folder in the `modules` directory calls `settings`, and then a file called `index.js`. Now edit `modules/settings/index.js` and add the following code:
+```
+module.exports = function(app) {
+  app.get('admin-ui').adminPage('Settings', '/settings', 'My Settings');
+}
+```
+Now if you go back to `localhost:3000` in your browser, you'll see there is a new menu item called `Settings`. Click on it, and you'll see your brand new settings page.
+
+**Note:** Read more about all the options available for admin modules in the [Admin-UI] README.
+
+## Step 6: Adding users and authentication
+What's us is an administration interface if anyone can access it? Well, let's add some users and authentication to our Nxus app.
+
+Normally, at this point you'd have to define a user model, add in authorization middleware, and create a bunch of views like login/profile.  But we've done all that for you with the `@nxus/users` module. So let's install it! At least a few hours of work (if not days!) to get it all running and tested.
+
+```
+> npm install @nxus/users --save
+```
+
+Now, start the app with `node index.js` and you'll see a lot more going on in the app.
+
+Specifically, look for the line at the end of the console output that looks like
+```
+> default user created admin@nxus.org with password XXXXXX
+```
+Now go back to your browser and try `localhost:3000/admin`.  You should see a login screen.  Enter in the username and password from your console.  Now you should be redirected to localhost:3000 and logged in!  Go back to `localhost:3000/admin`.
+
+[[ insert screenshot ]]
+
+You should see a new menu item called `Users`. If you click on this, you'll find a complete section for creating, editing and deleting users.
